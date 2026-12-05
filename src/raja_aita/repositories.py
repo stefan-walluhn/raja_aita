@@ -1,6 +1,7 @@
 from abc import ABCMeta, abstractmethod
 from collections.abc import Iterable
 from pathlib import Path
+from typing import ClassVar
 from uuid import UUID
 
 from tinydb import TinyDB, where
@@ -50,7 +51,7 @@ class TinyDBRepository(Repository):
 
 
 class Factory:
-    _repository: Repository | None = None
+    _repository: ClassVar[Repository | None] = None
 
     def __init__(self, tinydb_path: Path | None = None):
         self.tinydb_path = tinydb_path
